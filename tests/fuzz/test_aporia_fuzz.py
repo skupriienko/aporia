@@ -1,14 +1,14 @@
-"""Fuzz tests for aporia-competency-dag."""
+"""Fuzz tests for aporia."""
 from __future__ import annotations
 
 import io
 
-from aporia_competency_dag import (
+from aporia import (
     analyze_competency_aporia_raw,
     generate_kawashima_drill_raw,
     plan_kaizen_microstep_raw,
 )
-from aporia_competency_dag.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from aporia.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 def test_fuzz_empty_and_extreme_inputs() -> None:

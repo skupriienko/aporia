@@ -1,10 +1,10 @@
-"""Hypothesis property tests for aporia-competency-dag."""
+"""Hypothesis property tests for aporia."""
 from __future__ import annotations
 
 from hypothesis import given
 from hypothesis import strategies as st
 
-from aporia_competency_dag import (
+from aporia import (
     generate_kawashima_drill_raw,
     plan_kaizen_microstep_raw,
 )

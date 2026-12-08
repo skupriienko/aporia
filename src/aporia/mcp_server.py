@@ -1,4 +1,4 @@
-"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for aporia-competency-dag."""
+"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for aporia."""
 from __future__ import annotations
 
 import json
@@ -14,8 +14,8 @@ from .rust_core import (
     plan_kaizen_microstep_raw,
 )
 
-SERVER_NAME = "aporia-competency-dag-mcp"
-SERVER_VERSION = "1.0.0"
+SERVER_NAME = "aporia-mcp"
+SERVER_VERSION = "1.0.1"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 

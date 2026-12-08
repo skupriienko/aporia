@@ -1,69 +1,99 @@
-# aporia-competency-dag
+# aporia
 
-[![CI](https://github.com/skupriienko/aporia-competency-dag/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/aporia-competency-dag/actions/workflows/ci.yml)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
-![Safe Rust](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)
+[![CI](https://github.com/skupriienko/aporia/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/aporia/actions/workflows/ci.yml)
+![Version 1.0.1](https://img.shields.io/badge/version-1.0.1-blue.svg)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+![Pure Safe Rust](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
 ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
 
-> Zero-dependency topological skill-prerequisite DAG solver (adjacent-possible frontier, transitive missing prerequisites, high-leverage unlocks), 1%-daily Kaizen planner, and Kawashima drill scorer with Pure Safe Rust core.
+**Stop stalling on skills with hidden prerequisites.** `aporia` solves a competency dependency graph to pinpoint your exact *adjacent-possible* frontier, ranks the single highest-impact unlock, builds a 1%-daily Kaizen compounding schedule, and generates 60-second Kawashima prefrontal warm-up drills.
 
-## Why It Exists
+## Why Teams and Learners Use It
 
-Learners and engineering teams stall when they tackle skills whose transitive prerequisites are missing, or when study plans lack daily compounding structure. `aporia-competency-dag` computes the exact "adjacent possible" frontier of a skill DAG, ranks high-leverage unlock nodes, generates 1%-daily Kaizen micro-habits, and scores 60-second prefrontal warm-up drills.
-
-## First-Principles Architecture
-
-- **`aporia_engine.py` & `models.py`**:
-  - `analyze_competency_aporia` & `extract_unlock_frontier` — Detects DAG cycles, computes `adjacent_possible` nodes, `transitive_missing` prerequisites, and `high_leverage_unlocks`.
-  - `build_study_bundle` — Combines DAG frontier analysis with 1%-daily Kaizen micro-habit compounding schedules and Kawashima arithmetic drill generation/scoring.
-- **`rust_core/` & `rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust worker (`aporia-dag-worker`) with pure-Python fallback parity.
-- **`cli.py` & `mcp_server.py`**: 9 CLI subcommands (`analyze-aporia`, `kaizen-plan`, `kawashima-drill`, `score-drill`, `unlock-frontier`, `study-bundle`, `verify-license`, `benchmark`, `mcp`) and 8 MCP tools.
+Picking a study target without checking its prerequisite graph wastes weeks on blocked concepts. `aporia` finds every transitive missing prerequisite for a target skill, separates what you can learn right now (`adjacent_possible`) from what is still blocked, and ranks unlocks by downstream impact—backed by a zero-dependency Pure Safe Rust worker with strict pure-Python fallback parity.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/aporia-competency-dag.git"
+pip install "git+https://github.com/skupriienko/aporia.git"
 
 # Optional: build the Pure Safe Rust worker core
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## CLI Quickstart
+## Quickstart
 
-```bash
-aporia-competency-dag kawashima-drill --seed 42 --count 10
-aporia-competency-dag kaizen-plan --skill "Rust Borrow Checker" --days 14
-aporia-competency-dag benchmark --iterations 200
-```
-
-## Python API Quickstart
+### Python API
 
 ```python
-from aporia_competency_dag import extract_unlock_frontier
+from aporia import build_study_bundle, extract_unlock_frontier
 
-frontier = extract_unlock_frontier(
-    edges=[("ownership", "lifetimes"), ("lifetimes", "async_rust")],
+edges = [
+    {"prereq": "ownership", "skill": "lifetimes"},
+    {"prereq": "lifetimes", "skill": "async_rust"},
+    {"prereq": "ownership", "skill": "iterators"},
+]
+
+frontier = extract_unlock_frontier(edges=edges, mastered=["ownership"])
+print(frontier["adjacent_possible"])     # ['iterators', 'lifetimes']
+print(frontier["top_leverage_skill"])    # 'lifetimes'
+
+bundle = build_study_bundle(
+    edges=edges,
     mastered=["ownership"],
+    target="async_rust",
+    days=14,
 )
+print(bundle["aporia"]["transitive_missing"])  # ['async_rust', 'lifetimes']
 ```
 
-## MCP Server Configuration
+See [`examples/quickstart.py`](examples/quickstart.py) for a runnable end-to-end script including Kawashima drill scoring.
 
-Add `aporia-competency-dag-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP client:
+### CLI
+
+```bash
+aporia kawashima-drill --seed 42 --count 10
+aporia kaizen-plan "Rust Borrow Checker" --days 14
+aporia benchmark --iterations 200
+```
+
+Run `aporia --help` for all 9 subcommands (`analyze-aporia`, `kaizen-plan`, `kawashima-drill`, `score-drill`, `unlock-frontier`, `study-bundle`, `verify-license`, `benchmark`, `mcp`).
+
+### MCP Server
+
+Add `aporia-mcp` (`protocolVersion: 2026-07-28`, 8 tools) to any stdio-compatible MCP client:
 
 ```json
 {
   "mcpServers": {
-    "aporia-competency-dag": {
-      "command": "aporia-competency-dag-mcp",
+    "aporia": {
+      "command": "aporia-mcp",
       "args": []
     }
   }
 }
 ```
+
+## Technical Architecture & Specialist Reference
+
+- **`src/aporia/aporia_engine.py` & `models.py`**: High-level `extract_unlock_frontier` and `build_study_bundle` orchestration with frozen dataclasses (`CompetencyAporiaReport`, `KaizenMicrostepPlan`, `KawashimaDrillReport`).
+- **`src/aporia/rust_core/`**: Automatic router (`__init__.py`) to a leak-free stdio JSON-line client (`worker.py`) for `aporia-dag-worker --worker`, with deterministic pure-Python parity (`fallback.py`). Set `APORIA_DISABLE_RUST=1` to force pure-Python execution.
+- **`rust/`**: `#![forbid(unsafe_code)]` Rust crate (`aporia_dag_core`, binary `aporia-dag-worker`) using zero external crate dependencies.
+- **`src/aporia/cli.py` & `mcp_server.py`**: 9-subcommand CLI (`aporia`) and stdio JSON-RPC 2.0 MCP server (`aporia-mcp`, 4 MiB line limit).
+- See [`docs/spec.md`](docs/spec.md) for the full technical specification.
+
+## When NOT to Use
+
+- **Cyclic curricula without a DAG structure**: If your competency graph has intentional mutual dependencies, `aporia` flags `has_cycle: true` and will not produce a topological unlock order.
+- **Fuzzy or probabilistic skill mastery**: `aporia` models binary mastery (`mastered` vs. unmastered) rather than Bayesian knowledge tracing or spaced-repetition decay curves.
+- **Large-scale enterprise LMS databases**: Designed as a fast, zero-dependency local/MCP solver rather than a persistent multi-tenant learning management system.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
 
 ## License
 

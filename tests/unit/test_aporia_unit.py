@@ -1,7 +1,7 @@
-"""Unit tests for aporia-competency-dag."""
+"""Unit tests for aporia."""
 from __future__ import annotations
 
-from aporia_competency_dag import (
+from aporia import (
     analyze_competency_aporia_raw,
     build_study_bundle,
     extract_unlock_frontier,

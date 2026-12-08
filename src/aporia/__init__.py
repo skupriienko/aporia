@@ -1,4 +1,4 @@
-"""aporia-competency-dag: Topological skill-prerequisite DAG solver, Kaizen planner, and Kawashima drill scorer."""
+"""aporia: Topological skill-prerequisite DAG solver, Kaizen planner, and Kawashima drill scorer."""
 from __future__ import annotations
 
 from .aporia_engine import build_study_bundle, extract_unlock_frontier
@@ -28,4 +28,4 @@ __all__ = [
     "verify_license_status",
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"

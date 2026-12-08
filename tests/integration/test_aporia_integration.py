@@ -1,4 +1,4 @@
-"""Integration tests for aporia-competency-dag CLI, MCP server, and 0-Cyrillic purity."""
+"""Integration tests for aporia CLI, MCP server, and 0-Cyrillic purity."""
 from __future__ import annotations
 
 import io
@@ -6,8 +6,8 @@ import json
 import re
 from pathlib import Path
 
-from aporia_competency_dag.cli import main as cli_main
-from aporia_competency_dag.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
+from aporia.cli import main as cli_main
+from aporia.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
 
 
 def test_cli_and_mcp_roundtrip(tmp_path: Path) -> None:

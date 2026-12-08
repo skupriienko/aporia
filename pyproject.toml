@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aporia-competency-dag"
-version = "1.0.0"
-description = "Zero-dependency topological skill-prerequisite DAG solver (adjacent-possible frontier, transitive missing prerequisites, high-leverage unlocks), 1%-daily Kaizen micro-habit planner, and Kawashima prefrontal drill scorer with Pure Safe Rust core, CLI, and MCP server."
+name = "aporia"
+version = "1.0.1"
+description = "Stop stalling on skills with hidden prerequisites. Topological competency-DAG solver that finds your adjacent-possible frontier, ranks high-leverage unlocks, builds 1%-daily Kaizen plans, and scores Kawashima prefrontal drills."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -40,14 +40,14 @@ dev = [
 ]
 
 [project.scripts]
-aporia-competency-dag = "aporia_competency_dag.cli:main"
-aporia-competency-dag-mcp = "aporia_competency_dag.mcp_server:main"
+aporia = "aporia.cli:main"
+aporia-mcp = "aporia.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-aporia_competency_dag = ["py.typed"]
+aporia = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -67,6 +67,6 @@ ignore_missing_imports = true
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/aporia-competency-dag"
+Repository = "https://github.com/skupriienko/aporia"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/aporia-competency-dag/issues"
+Issues = "https://github.com/skupriienko/aporia/issues"

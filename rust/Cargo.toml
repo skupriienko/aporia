@@ -1,6 +1,6 @@
 [package]
 name = "aporia_dag_core"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 license = "MIT"
 description = "Pure Safe Rust core for topological competency DAG analysis, Kaizen compounding schedules, and Kawashima prefrontal drills."

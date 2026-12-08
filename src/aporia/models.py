@@ -1,4 +1,4 @@
-"""Typed data models for aporia-competency-dag."""
+"""Typed data models for aporia."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

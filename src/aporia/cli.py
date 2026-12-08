@@ -1,4 +1,4 @@
-"""Command-line interface for aporia-competency-dag (9 subcommands)."""
+"""Command-line interface for aporia (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -22,7 +22,7 @@ def _emit(data: Any) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="aporia-competency-dag",
+        prog="aporia",
         description="Topological competency DAG solver, 1-percent-daily Kaizen planner, and Kawashima prefrontal drill.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

@@ -1,7 +1,7 @@
-"""Deterministic mutation tests for aporia-competency-dag."""
+"""Deterministic mutation tests for aporia."""
 from __future__ import annotations
 
-from aporia_competency_dag import (
+from aporia import (
     analyze_competency_aporia_raw,
     generate_kawashima_drill_raw,
 )

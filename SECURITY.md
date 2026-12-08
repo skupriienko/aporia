@@ -2,11 +2,11 @@
 
 ## Reporting a Vulnerability
 
-We take the security of `aporia-competency-dag` seriously. If you discover a security vulnerability, please **do not** open a public GitHub issue.
+We take the security of `aporia` seriously. If you discover a security vulnerability, please **do not** open a public GitHub issue.
 
 Instead, please report it privately via **GitHub Security Advisories**:
 
-- Report URL: `https://github.com/skupriienko/aporia-competency-dag/security/advisories/new`
+- Report URL: `https://github.com/skupriienko/aporia/security/advisories/new`
 
 Please include:
 - A clear description of the vulnerability and its potential impact.
