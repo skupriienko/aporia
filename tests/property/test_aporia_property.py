@@ -1,4 +1,5 @@
 """Hypothesis property tests for aporia."""
+
 from __future__ import annotations
 
 from hypothesis import given
@@ -10,7 +11,10 @@ from aporia import (
 )
 
 
-@given(st.integers(min_value=1, max_value=120), st.floats(min_value=1.0, max_value=30.0, allow_nan=False, allow_infinity=False))
+@given(
+    st.integers(min_value=1, max_value=120),
+    st.floats(min_value=1.0, max_value=30.0, allow_nan=False, allow_infinity=False),
+)
 def test_kaizen_multiplier_monotone_and_capped(days: int, base_min: float) -> None:
     res = plan_kaizen_microstep_raw("python", days=days, base_minutes=base_min, backend="python")
     assert res["compound_multiplier"] > 1.0

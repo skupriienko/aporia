@@ -1,4 +1,5 @@
 """Unit tests for aporia."""
+
 from __future__ import annotations
 
 from aporia import (
@@ -38,8 +39,12 @@ def test_rust_parity_across_all_engines() -> None:
     p_kw = generate_kawashima_drill_raw(seed=42, count=6, backend="python")
     assert r_kw == p_kw
     answers = [int(p["expected"]) for p in r_kw["problems"]]
-    r_sc = generate_kawashima_drill_raw(seed=42, count=6, answers=answers, elapsed_seconds=45.0, backend="rust")
-    p_sc = generate_kawashima_drill_raw(seed=42, count=6, answers=answers, elapsed_seconds=45.0, backend="python")
+    r_sc = generate_kawashima_drill_raw(
+        seed=42, count=6, answers=answers, elapsed_seconds=45.0, backend="rust"
+    )
+    p_sc = generate_kawashima_drill_raw(
+        seed=42, count=6, answers=answers, elapsed_seconds=45.0, backend="python"
+    )
     assert r_sc == p_sc
     assert r_sc["prefrontal_readiness"] == "primed"
 

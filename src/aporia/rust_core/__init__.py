@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -40,8 +41,16 @@ def analyze_competency_aporia_raw(
 ) -> dict[str, Any]:
     norm_e = [dict(e) for e in edges]
     norm_m = [str(m) for m in mastered]
-    res = _dispatch("analyze_competency_aporia", {"edges": norm_e, "mastered": norm_m, "target": target}, backend)
-    return res if res is not None else fallback.analyze_competency_aporia(norm_e, norm_m, target=target)
+    res = _dispatch(
+        "analyze_competency_aporia",
+        {"edges": norm_e, "mastered": norm_m, "target": target},
+        backend,
+    )
+    return (
+        res
+        if res is not None
+        else fallback.analyze_competency_aporia(norm_e, norm_m, target=target)
+    )
 
 
 def plan_kaizen_microstep_raw(
@@ -60,7 +69,9 @@ def plan_kaizen_microstep_raw(
     return (
         res
         if res is not None
-        else fallback.plan_kaizen_microstep(skill, days=days, base_minutes=base_minutes, daily_gain=daily_gain)
+        else fallback.plan_kaizen_microstep(
+            skill, days=days, base_minutes=base_minutes, daily_gain=daily_gain
+        )
     )
 
 

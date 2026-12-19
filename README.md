@@ -38,8 +38,8 @@ edges = [
 ]
 
 frontier = extract_unlock_frontier(edges=edges, mastered=["ownership"])
-print(frontier["adjacent_possible"])     # ['iterators', 'lifetimes']
-print(frontier["top_leverage_skill"])    # 'lifetimes'
+print(frontier["adjacent_possible"])  # ['iterators', 'lifetimes']
+print(frontier["top_leverage_skill"])  # 'lifetimes'
 
 bundle = build_study_bundle(
     edges=edges,

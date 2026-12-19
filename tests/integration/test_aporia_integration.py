@@ -1,4 +1,5 @@
 """Integration tests for aporia CLI, MCP server, and 0-Cyrillic purity."""
+
 from __future__ import annotations
 
 import io
@@ -12,7 +13,9 @@ from aporia.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
 
 def test_cli_and_mcp_roundtrip(tmp_path: Path) -> None:
     dag_f = tmp_path / "dag.json"
-    dag_f.write_text(json.dumps([{"prereq": "a", "skill": "b"}, {"prereq": "b", "skill": "c"}]), encoding="utf-8")
+    dag_f.write_text(
+        json.dumps([{"prereq": "a", "skill": "b"}, {"prereq": "b", "skill": "c"}]), encoding="utf-8"
+    )
 
     assert cli_main(["analyze-aporia", str(dag_f), "--mastered", "a", "--target", "c"]) == 0
     assert cli_main(["kaizen-plan", "b", "--days", "14"]) == 0
@@ -27,7 +30,12 @@ def test_cli_and_mcp_roundtrip(tmp_path: Path) -> None:
         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
-        {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "aporia_verify_license", "arguments": {}}},
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "aporia_verify_license", "arguments": {}},
+        },
     ]
     stdin = io.StringIO("\n".join(json.dumps(r) for r in reqs) + "\n")
     stdout = io.StringIO()

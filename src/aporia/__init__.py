@@ -1,4 +1,5 @@
 """aporia: Topological skill-prerequisite DAG solver, Kaizen planner, and Kawashima drill scorer."""
+
 from __future__ import annotations
 
 from .aporia_engine import build_study_bundle, extract_unlock_frontier

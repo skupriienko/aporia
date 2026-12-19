@@ -1,4 +1,5 @@
 """Composite competency DAG, Kaizen micro-habit, and Kawashima warm-up study planner."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

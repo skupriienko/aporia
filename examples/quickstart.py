@@ -1,4 +1,5 @@
 """Quickstart example for aporia: unlock frontier, study bundle, Kaizen plan, and Kawashima drill."""
+
 from __future__ import annotations
 
 from aporia import (
@@ -37,12 +38,15 @@ def main() -> None:
     assert scored["correct_count"] == 6
     assert scored["prefrontal_readiness"] == "primed"
 
-    print("aporia quickstart passed:", {
-        "top_leverage_skill": frontier["top_leverage_skill"],
-        "adjacent_possible": frontier["adjacent_possible"],
-        "kaizen_multiplier": kaizen["compound_multiplier"],
-        "drill_readiness": scored["prefrontal_readiness"],
-    })
+    print(
+        "aporia quickstart passed:",
+        {
+            "top_leverage_skill": frontier["top_leverage_skill"],
+            "adjacent_possible": frontier["adjacent_possible"],
+            "kaizen_multiplier": kaizen["compound_multiplier"],
+            "drill_readiness": scored["prefrontal_readiness"],
+        },
+    )
 
 
 if __name__ == "__main__":

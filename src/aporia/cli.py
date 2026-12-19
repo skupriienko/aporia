@@ -1,4 +1,5 @@
 """Command-line interface for aporia (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -32,12 +33,16 @@ def main(argv: list[str] | None = None) -> int:
     p_apo.add_argument("--mastered", nargs="*", default=[])
     p_apo.add_argument("--target", default="")
 
-    p_kz = sub.add_parser("kaizen-plan", help="Generate 1-percent-daily Kaizen compounding schedule")
+    p_kz = sub.add_parser(
+        "kaizen-plan", help="Generate 1-percent-daily Kaizen compounding schedule"
+    )
     p_kz.add_argument("skill")
     p_kz.add_argument("--days", type=int, default=30)
     p_kz.add_argument("--base-minutes", type=float, default=5.0)
 
-    p_kw = sub.add_parser("kawashima-drill", help="Generate deterministic 60-second prefrontal drill")
+    p_kw = sub.add_parser(
+        "kawashima-drill", help="Generate deterministic 60-second prefrontal drill"
+    )
     p_kw.add_argument("--seed", type=int, default=42)
     p_kw.add_argument("--count", type=int, default=12)
 
@@ -47,11 +52,15 @@ def main(argv: list[str] | None = None) -> int:
     p_sc.add_argument("--answers", nargs="*", type=int, default=[])
     p_sc.add_argument("--elapsed", type=float, default=60.0)
 
-    p_uf = sub.add_parser("unlock-frontier", help="Extract adjacent-possible frontier and top leverage unlock")
+    p_uf = sub.add_parser(
+        "unlock-frontier", help="Extract adjacent-possible frontier and top leverage unlock"
+    )
     p_uf.add_argument("dag_json", type=Path)
     p_uf.add_argument("--mastered", nargs="*", default=[])
 
-    p_sb = sub.add_parser("study-bundle", help="Build composite DAG, Kaizen, and warm-up drill bundle")
+    p_sb = sub.add_parser(
+        "study-bundle", help="Build composite DAG, Kaizen, and warm-up drill bundle"
+    )
     p_sb.add_argument("dag_json", type=Path)
     p_sb.add_argument("--mastered", nargs="*", default=[])
     p_sb.add_argument("--target", default="")
@@ -91,7 +100,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "study-bundle":
         edges = json.loads(args.dag_json.read_text(encoding="utf-8"))
-        res = build_study_bundle(edges=edges, mastered=args.mastered, target=args.target, days=args.days)
+        res = build_study_bundle(
+            edges=edges, mastered=args.mastered, target=args.target, days=args.days
+        )
         _emit(res)
         return 0 if res["ok"] else 1
     if args.command == "verify-license":

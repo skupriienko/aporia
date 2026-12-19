@@ -1,4 +1,5 @@
 """Deterministic mutation tests for aporia."""
+
 from __future__ import annotations
 
 from aporia import (
@@ -18,5 +19,11 @@ def test_mutation_wrong_answers_lower_readiness() -> None:
     drill = generate_kawashima_drill_raw(seed=7, count=4)
     good = [int(p["expected"]) for p in drill["problems"]]
     bad = [x + 1 for x in good]
-    assert generate_kawashima_drill_raw(seed=7, count=4, answers=good)["prefrontal_readiness"] == "primed"
-    assert generate_kawashima_drill_raw(seed=7, count=4, answers=bad)["prefrontal_readiness"] == "warming_up"
+    assert (
+        generate_kawashima_drill_raw(seed=7, count=4, answers=good)["prefrontal_readiness"]
+        == "primed"
+    )
+    assert (
+        generate_kawashima_drill_raw(seed=7, count=4, answers=bad)["prefrontal_readiness"]
+        == "warming_up"
+    )
