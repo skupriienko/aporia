@@ -11,8 +11,7 @@
 
 **Stop stalling on skills with hidden prerequisites.** `aporia` solves a competency dependency graph to pinpoint your exact *adjacent-possible* frontier, ranks the single highest-impact unlock, builds a 1%-daily Kaizen compounding schedule, and generates 60-second Kawashima prefrontal warm-up drills.
 
-## Why Teams and Learners Use It
-
+## The Problem
 Picking a study target without checking its prerequisite graph wastes weeks on blocked concepts. `aporia` finds every transitive missing prerequisite for a target skill, separates what you can learn right now (`adjacent_possible`) from what is still blocked, and ranks unlocks by downstream impact—backed by a zero-dependency Pure Safe Rust worker with strict pure-Python fallback parity.
 
 ## Installation
@@ -25,6 +24,8 @@ cargo build --release --manifest-path rust/Cargo.toml
 ```
 
 ## Quickstart
+
+Deterministic `aporia` workflows and examples for **Quickstart** are documented below.
 
 ### Python API
 
@@ -84,6 +85,14 @@ Add `aporia-mcp` (`protocolVersion: 2026-07-28`, 8 tools) to any stdio-compatibl
 - **`rust/`**: `#![forbid(unsafe_code)]` Rust crate (`aporia_dag_core`, binary `aporia-dag-worker`) using zero external crate dependencies.
 - **`src/aporia/cli.py` & `mcp_server.py`**: 9-subcommand CLI (`aporia`) and stdio JSON-RPC 2.0 MCP server (`aporia-mcp`, 4 MiB line limit).
 - See [`docs/spec.md`](docs/spec.md) for the full technical specification.
+
+## Competitive Comparison Matrix
+
+| Dimension | Static Checklists | Enterprise LMS | `aporia` |
+| :--- | :--- | :--- | :--- |
+| Transitive Prerequisite DAG Solver | No | Partial | Yes (`extract_unlock_frontier`) |
+| Safe Rust Zero-Crate Worker | No | No | Yes (`aporia-dag-worker`) |
+| Stdio MCP Server | No | No | Yes (`aporia-mcp`) |
 
 ## When NOT to Use
 
